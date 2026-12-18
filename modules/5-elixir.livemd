@@ -10,6 +10,10 @@ Luckily for developers in the Elixir ecosystem (and unluckily for folks trying t
 
 But even the dullest blades can hurt someone! This module goes over Elixir specific insecurities to look out for when using the language to build with.
 
+```elixir
+
+```
+
 ## Table of Contents
 
 * [Atom Exhaustion](#atom-exhaustion)
@@ -47,12 +51,15 @@ Beware of functions in applications/libraries that create atoms from input value
 ```elixir
 random_number = :rand.uniform(10000)
 malicious_user_input = Integer.to_string(random_number)
-prev_count = :erlang.system_info(:atom_count)
+
+prev_count =
+  :erlang.system_info(:atom_count)
+  |> IO.inspect(label: "atom count")
 
 try do
   malicious_user_input
   # ONLY CHANGE LINE 8
-  |> String.to_atom()
+  # |> String.to_atom()
 rescue
   e -> {ArgumentError, e}
 end
@@ -88,7 +95,7 @@ name = Kino.Input.text("What's your name?")
 ```elixir
 textfield_value = Kino.Input.read(name)
 {result, binding} = Code.eval_string("a", a: textfield_value)
-"Hello, " <> result
+"Hello, " <> textfield_value
 ```
 
 **BONUS QUESTION**: How would you go about securing the code above?
